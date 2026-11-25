@@ -1,0 +1,39 @@
+{
+  "name": "Dorm room",
+  "rules": {
+    "in_bounds":    {"enabled": true},
+    "fixed_stays":  {"enabled": true},
+    "zones":        {"enabled": true},
+    "no_overlap":   {"enabled": true, "gap_m": 0.02, "allowed_pairs": [["chair", "desk"]]},
+    "keep_clear":   {"enabled": true, "door_swing_m": 0.9},
+    "against_wall": {"enabled": true, "tall_m": 1.2, "max_gap_m": 0.05},
+    "outlets":      {"enabled": true, "max_distance_m": 1.5},
+    "windows":      {"enabled": true, "max_height_m": 1.2, "strip_depth_m": 0.4},
+    "can_lift":     {"enabled": true, "solo_limit_kg": 25},
+    "essentials":   {"enabled": true, "min_counts": {"bed": 1, "desk": 1, "chair": 1}},
+    "walkway":      {"enabled": true, "min_width_m": 0.6, "cell_m": 0.05, "must_reach": ["bed", "desk", "wardrobe", "dresser"]}
+  },
+  "effort": {
+    "mass_classes_kg": {"light_max": 10, "medium_max": 25},
+    "seconds_per_meter": {"light": 2, "medium": 6, "heavy": 15},
+    "minutes_per_90deg_turn": 1,
+    "two_person_multiplier": 2,
+    "removal_minutes": 5
+  },
+  "categories": {
+    "bed":         {"movable": "heavy",   "mass_kg": 45, "prep_minutes": 10, "front_clearance": 0.5, "removable": "never", "owner": "housing", "against_wall": false, "needs_outlet": false},
+    "desk":        {"movable": "movable", "mass_kg": 25, "prep_minutes": 5,  "front_clearance": 0.6, "removable": "never", "owner": "housing", "against_wall": false, "needs_outlet": false},
+    "chair":       {"movable": "light",   "mass_kg": 7,  "prep_minutes": 0,  "front_clearance": 0.0, "removable": "ask",   "owner": "housing", "against_wall": false, "needs_outlet": false},
+    "dresser":     {"movable": "heavy",   "mass_kg": 40, "prep_minutes": 10, "front_clearance": 0.5, "removable": "never", "owner": "housing", "against_wall": true,  "needs_outlet": false},
+    "wardrobe":    {"movable": "heavy",   "mass_kg": 60, "prep_minutes": 15, "front_clearance": 0.6, "removable": "never", "owner": "housing", "against_wall": true,  "needs_outlet": false},
+    "bookshelf":   {"movable": "movable", "mass_kg": 20, "prep_minutes": 10, "front_clearance": 0.3, "removable": "ask",   "owner": "me",      "against_wall": true,  "needs_outlet": false},
+    "nightstand":  {"movable": "light",   "mass_kg": 8,  "prep_minutes": 2,  "front_clearance": 0.3, "removable": "ask",   "owner": "me",      "against_wall": false, "needs_outlet": false},
+    "mini_fridge": {"movable": "movable", "mass_kg": 18, "prep_minutes": 3,  "front_clearance": 0.5, "removable": "ask",   "owner": "me",      "against_wall": false, "needs_outlet": true},
+    "lamp":        {"movable": "light",   "mass_kg": 2,  "prep_minutes": 0.5,"front_clearance": 0.0, "removable": "ask",   "owner": "me",      "against_wall": false, "needs_outlet": true},
+    "storage":     {"movable": "movable", "mass_kg": 10, "prep_minutes": 5,  "front_clearance": 0.3, "removable": "ask",   "owner": "me",      "against_wall": false, "needs_outlet": false}
+  },
+  "camera_views": [
+    {"name": "doorway",  "height_m": 1.6},
+    {"name": "top_down", "height_m": 4.0}
+  ]
+}

@@ -1,0 +1,26 @@
+# Space Optimizer: the extension's ID card. Isaac Sim reads this first.
+# Docs: https://docs.omniverse.nvidia.com/kit/docs/kit-manual/latest/guide/extensions_advanced.html
+
+[package]
+version = "0.1.0"
+title = "Space Optimizer"
+description = "Finds better, low-effort layouts for a space. First profile: dorm room."
+authors = ["Jonathan Alvarado (notYnoj)"]
+keywords = ["layout", "optimization", "rlhf", "usd"]
+readme = "README.md"
+
+[core]
+reloadable = true          # hot reload when you save a .py file
+
+[dependencies]
+"omni.usd" = {}
+"omni.ui" = {}
+
+# Two Python packages live in this one extension (that's why this is a [[list]]):
+# 1. The engine. Plain Python + numpy. Knows nothing about Isaac Sim.
+[[python.module]]
+name = "spaceopt"
+
+# 2. The Isaac Sim layer: window, USD, rendering. Contains the IExt class.
+[[python.module]]
+name = "ynoj.space_optimizer"

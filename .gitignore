@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+# Each space's working data stays local, except the example.
+projects/*
+!projects/example_dorm/
+!projects/README.md

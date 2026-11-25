@@ -1,0 +1,7 @@
+numpy
+pydantic>=2
+openai>=1.0          # talks to vLLM / NVIDIA's hosted API (both OpenAI-compatible)
+torch                # get the CUDA build from pytorch.org
+transformers         # C-RADIO
+pillow
+pytest

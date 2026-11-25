@@ -1,0 +1,22 @@
+{
+  "name": "example_dorm",
+  "profile": "dorm_room",
+  "units": "meters, z up, positions are item CENTERS, rot in degrees CCW (0/90/180/270)",
+  "walls": [[0, 0], [3.6, 0], [3.6, 4.2], [0, 4.2]],
+  "fixtures": [
+    {"kind": "door",   "name": "door",     "x": 0.6, "y": 0.0, "width": 0.9, "swing": "in"},
+    {"kind": "window", "name": "window",   "x": 1.8, "y": 4.2, "width": 1.4},
+    {"kind": "outlet", "name": "outlet_1", "x": 0.0, "y": 2.0},
+    {"kind": "outlet", "name": "outlet_2", "x": 3.6, "y": 1.1}
+  ],
+  "zones": [
+    {"name": "my_side", "kind": "mine", "rect": [0, 0, 3.6, 4.2]}
+  ],
+  "items": [
+    {"name": "bed",      "category": "bed",      "w": 0.99, "d": 2.03, "h": 0.60, "x": 0.55, "y": 3.15, "rot": 0},
+    {"name": "desk",     "category": "desk",     "w": 1.20, "d": 0.60, "h": 0.75, "x": 2.90, "y": 3.85, "rot": 180},
+    {"name": "chair",    "category": "chair",    "w": 0.50, "d": 0.50, "h": 0.90, "x": 2.90, "y": 3.25, "rot": 0},
+    {"name": "dresser",  "category": "dresser",  "w": 0.90, "d": 0.50, "h": 0.80, "x": 3.30, "y": 1.60, "rot": 90},
+    {"name": "wardrobe", "category": "wardrobe", "w": 1.00, "d": 0.60, "h": 1.90, "x": 3.25, "y": 0.60, "rot": 90}
+  ]
+}
