@@ -9,7 +9,6 @@ from spaceopt.core.geometry import Rect
 
 UNIT = Rect(0, 0, 1, 1)
 
-#tests made by claude <3
 
 # ---------------------------------------------------------------- construction
 def test_valid_rect_stores_corners():

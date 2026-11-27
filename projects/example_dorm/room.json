@@ -4,7 +4,7 @@
   "units": "meters, z up, positions are item CENTERS, rot in degrees CCW (0/90/180/270)",
   "walls": [[0, 0], [3.6, 0], [3.6, 4.2], [0, 4.2]],
   "fixtures": [
-    {"kind": "door",   "name": "door",     "x": 0.6, "y": 0.0, "width": 0.9, "swing": "in"},
+    {"kind": "door",   "name": "door",     "x": 0.6, "y": 0.0, "width": 0.9, "swing": "inLeft"},
     {"kind": "window", "name": "window",   "x": 1.8, "y": 4.2, "width": 1.4},
     {"kind": "outlet", "name": "outlet_1", "x": 0.0, "y": 2.0},
     {"kind": "outlet", "name": "outlet_2", "x": 3.6, "y": 1.1}
