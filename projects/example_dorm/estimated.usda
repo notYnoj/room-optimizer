@@ -1,0 +1,9 @@
+#usda 1.0
+(
+    doc = """Cosmos estimates for example_dorm.
+
+    The Cosmos labeler writes an estimate for EVERY value of every fixture here,
+    as `over`s on the prims build_stage creates (space:width, space:sillHeight,
+    space:topHeight, ...). measured.usda beats this file; this file beats the
+    profile's typical values. Empty until the labeler exists."""
+)

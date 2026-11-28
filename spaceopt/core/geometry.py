@@ -138,4 +138,60 @@ class Box:
     def copy(self):
         return Box(self.x0, self.y0, self.z0, self.x1, self.y1, self.z1)
 
-    
+
+class Polygon:
+    """A flat shape in 3D: corners in order, the last one connects back to the first.
+    Input = corners : list of (x, y) or (x, y, z), 2D corners get z = 0
+    """
+    def __init__(self, corners):
+        self.corners = [(c[0], c[1], c[2] if len(c) > 2 else 0.0) for c in corners]
+
+    def __repr__(self):
+        return f"Polygon({self.corners})"
+
+    def __eq__(self, other):
+        return isinstance(other, Polygon) and self.corners == other.corners
+
+    def __len__(self):
+        return len(self.corners)
+
+    def footprint(self):
+        """The shape seen from straight above (z dropped), same idea as Box.footprint."""
+        return Polygon([(c[0], c[1]) for c in self.corners])
+
+    def clip_plane(self, point, normal):
+        """The part on the side of a plane that normal points to, as a new Polygon.
+        The plane goes through point. Corners exactly on the plane are kept."""
+        #how far a corner is past the plane, measured along normal: s = (p - point) . normal
+        #s >= 0 means keep it, s < 0 means cut it off
+        def side(p):
+            return sum((p[k] - point[k]) * normal[k] for k in range(3))
+
+        #where the edge p -> q crosses the plane: t = s(p) / (s(p) - s(q)), then p + t * (q - p)
+        def crossing(p, q):
+            t = side(p) / (side(p) - side(q))
+            return tuple(p[k] + t * (q[k] - p[k]) for k in range(3))
+
+        out = []
+        for i in range(len(self.corners)):
+            p = self.corners[i - 1]   #previous corner (when i = 0, i - 1 = -1 wraps to the last one)
+            q = self.corners[i]
+            #p and q on opposite sides: the edge crosses t  he plane, add the crossing point
+            if side(p) * side(q) < 0:
+                out.append(crossing(p, q))
+            #q on the kept side (or right on the plane): keep it
+            if side(q) >= 0:
+                out.append(q)
+        return Polygon(out)
+
+    def clip(self, region):
+        """The part inside region, as a new Polygon.
+        region = Rect (cuts in x and y) or Box (cuts in x, y and z). Each side of it is one clip_plane."""
+        shape = self.clip_plane((region.x0, 0, 0), (1, 0, 0))     #keep x >= x0
+        shape = shape.clip_plane((region.x1, 0, 0), (-1, 0, 0))   #keep x <= x1
+        shape = shape.clip_plane((0, region.y0, 0), (0, 1, 0))    #keep y >= y0
+        shape = shape.clip_plane((0, region.y1, 0), (0, -1, 0))   #keep y <= y1
+        if isinstance(region, Box):
+            shape = shape.clip_plane((0, 0, region.z0), (0, 0, 1))    #keep z >= z0
+            shape = shape.clip_plane((0, 0, region.z1), (0, 0, -1))   #keep z <= z1
+        return shape

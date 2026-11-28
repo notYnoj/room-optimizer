@@ -212,7 +212,7 @@ def test_fixture_stores_values():
     assert (door.kind, door.name, door.x, door.y, door.width, door.swing) == ("door", "door", 0.6, 0.0, 0.9, "inLeft")
 
 
-def test_outlet_needs_no_width_or_swing():
+def test_outlet_has_no_swing():
     outlet = Fixture(kind="outlet", name="outlet_1", x=0.0, y=2.0)
     assert outlet.width is None
     assert outlet.swing is None
@@ -229,10 +229,11 @@ def test_bad_swing_raises(swing):
         Fixture(kind="door", name="door", x=0, y=0, width=0.9, swing=swing)
 
 
-@pytest.mark.parametrize("kind", ["door", "window"])
-def test_door_or_window_without_width_raises(kind):
-    with pytest.raises(ValueError):
-        Fixture(kind=kind, name=kind, x=0, y=0)
+@pytest.mark.parametrize("kind", ["door", "window", "radiator"])
+def test_width_is_optional(kind):
+    """Width comes from the USD files (measured > Cosmos > typical), not room.json."""
+    fixture = Fixture(kind=kind, name=kind, x=0, y=0)
+    assert fixture.width is None
 
 
 # ---------------------------------------------------------------- Zone

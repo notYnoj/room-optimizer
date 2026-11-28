@@ -6,10 +6,10 @@
 # TODO(milestone 1): Fixture, Zone, Space.
 # TODO(milestone 1): Layout: items + removed names; a cheap copy (the search makes thousands).
 
-from spaceopt.core.geometry import Rect
 from spaceopt.core import schema
 import math
 from copy import deepcopy
+from spaceopt.core.geometry import Rect, Polygon      # was: import Rect
 
 class Pose:
     def __init__(self, x, y, rot=0):
@@ -65,8 +65,6 @@ class Fixture:
             raise ValueError(f"{kind} is not in schema")
         if swing is not None and swing not in schema.SWINGS:
             raise ValueError(f"{swing} is not in schema") 
-        if (kind == "door" or kind == "window") and (width is None):
-            raise ValueError(f"{kind} cannot be None")
         self.kind = kind
         self.name = name
         self.x = x
@@ -81,6 +79,7 @@ class Zone:
         self.name = name
         self.kind = kind
         self.rect = Rect(*rect)
+        self.shape = None
 
 
 class Space:
@@ -91,6 +90,9 @@ class Space:
         self.fixtures = fixtures
         self.zones = zones
         self.items = items
+        room = Polygon(walls)
+        for zone in self.zones:
+            zone.shape = room.clip(zone.rect)
 
     def bounds(self):
         x0 = self.walls[0][0]

@@ -1,0 +1,46 @@
+#usda 1.0
+(
+    doc = """Typical fixture values for the dorm_room profile: the LAST resort.
+
+    Every fixture prim in /Space/Fixtures inherits from the class for its kind,
+    e.g. /_FixtureClasses/window. A value is looked up in this order, strongest first:
+        1. measured.usda   (the room's own file: the scan, or you)
+        2. estimated.usda  (the room's own file: Cosmos estimates every value)
+        3. this file       (only if neither of the above says anything)
+    build_stage never writes these values itself, so the order above always holds.
+
+    For every kind: space:width = size along the wall,
+    space:sillHeight = bottom edge above the floor, space:topHeight = top edge.
+    Typical US sizes. Class prims are never drawn."""
+)
+
+class "_FixtureClasses"
+{
+    class "door"
+    {
+        custom float space:width = 0.91
+        custom float space:sillHeight = 0
+        custom float space:topHeight = 2.03
+    }
+
+    class "window"
+    {
+        custom float space:width = 1.2
+        custom float space:sillHeight = 0.9
+        custom float space:topHeight = 2.1
+    }
+
+    class "outlet"
+    {
+        custom float space:width = 0.07
+        custom float space:sillHeight = 0.3
+        custom float space:topHeight = 0.415
+    }
+
+    class "radiator"
+    {
+        custom float space:width = 0.9
+        custom float space:sillHeight = 0.1
+        custom float space:topHeight = 0.7
+    }
+}

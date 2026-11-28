@@ -1,0 +1,284 @@
+#usda 1.0
+(
+    metersPerUnit = 1
+    subLayers = [
+        @C:/isaacsim/extsUser/ynoj.space_optimizer/projects/example_dorm/measured.usda@,
+        @C:/isaacsim/extsUser/ynoj.space_optimizer/projects/example_dorm/estimated.usda@,
+        @C:/isaacsim/extsUser/ynoj.space_optimizer/spaceopt/profiles/dorm_room_fixtures.usda@
+    ]
+    upAxis = "Z"
+)
+
+def Xform "Space"
+{
+    custom string space:profile = "dorm_room"
+
+    def Xform "Walls"
+    {
+        def Cube "wall_0"
+        {
+            double size = 1
+            float xformOp:rotateZ = 0
+            float3 xformOp:scale = (3.6, 0.05, 2.5)
+            double3 xformOp:translate = (1.8, 0, 1.25)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "wall_1"
+        {
+            double size = 1
+            float xformOp:rotateZ = 90
+            float3 xformOp:scale = (4.2, 0.05, 2.5)
+            double3 xformOp:translate = (3.6, 2.1, 1.25)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "wall_2"
+        {
+            double size = 1
+            float xformOp:rotateZ = 180
+            float3 xformOp:scale = (3.6, 0.05, 2.5)
+            double3 xformOp:translate = (1.8, 4.2, 1.25)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "wall_3"
+        {
+            double size = 1
+            float xformOp:rotateZ = -90
+            float3 xformOp:scale = (4.2, 0.05, 2.5)
+            double3 xformOp:translate = (0, 2.1, 1.25)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+    }
+
+    def Xform "Fixtures"
+    {
+        def Xform "door" (
+            prepend inherits = </_FixtureClasses/door>
+        )
+        {
+            float xformOp:rotateZ = 0
+            double3 xformOp:translate = (0.6, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Cube "Marker"
+            {
+                double size = 1
+                float3 xformOp:scale = (0.9, 0.1, 2.03)
+                double3 xformOp:translate = (0, 0, 1.0149999856948853)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Xform "window" (
+            prepend inherits = </_FixtureClasses/window>
+        )
+        {
+            float xformOp:rotateZ = 180
+            double3 xformOp:translate = (1.8, 4.2, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Cube "Marker"
+            {
+                double size = 1
+                float3 xformOp:scale = (1.4, 0.1, 1.05)
+                double3 xformOp:translate = (0, 0, 1.5749999284744263)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Xform "outlet_1" (
+            prepend inherits = </_FixtureClasses/outlet>
+        )
+        {
+            float xformOp:rotateZ = -90
+            double3 xformOp:translate = (0, 2, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Cube "Marker"
+            {
+                double size = 1
+                float3 xformOp:scale = (0.07, 0.1, 0.11499998)
+                double3 xformOp:translate = (0, 0, 0.35750000178813934)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Xform "outlet_2" (
+            prepend inherits = </_FixtureClasses/outlet>
+        )
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (3.6, 1.1, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Cube "Marker"
+            {
+                double size = 1
+                float3 xformOp:scale = (0.07, 0.1, 0.11499998)
+                double3 xformOp:translate = (0, 0, 0.35750000178813934)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+    }
+
+    def Xform "Zones"
+    {
+        def Xform "my_side"
+        {
+            custom token space:zoneType = "mine"
+
+            def Mesh "Marker"
+            {
+                int[] faceVertexCounts = [4]
+                int[] faceVertexIndices = [0, 1, 2, 3]
+                point3f[] points = [(0, 0, 0.01), (3.6, 0, 0.01), (3.6, 4.2, 0.01), (0, 4.2, 0.01)]
+                color3f[] primvars:displayColor = [(0.2, 0.6, 1)]
+                uniform token purpose = "guide"
+            }
+        }
+    }
+
+    def Xform "Items"
+    {
+        def Xform "bed"
+        {
+            custom bool space:againstWall = 0
+            custom token space:category = "bed"
+            custom float space:frontClearance = 0.5
+            custom float space:massKg = 45
+            custom token space:movable = "heavy"
+            custom bool space:needsOutlet = 0
+            custom token space:owner = "housing"
+            custom float space:prepMinutes = 10
+            custom token space:removable = "never"
+            custom float3 space:size = (0.99, 2.03, 0.6)
+            float xformOp:rotateZ = 0
+            double3 xformOp:translate = (0.55, 3.15, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Model" (
+                prepend references = @C:/isaacsim/extsUser/ynoj.space_optimizer/projects/example_dorm/assets/bed.usd@
+            )
+            {
+            }
+        }
+
+        def Xform "desk"
+        {
+            custom bool space:againstWall = 0
+            custom token space:category = "desk"
+            custom float space:frontClearance = 0.6
+            custom float space:massKg = 25
+            custom token space:movable = "movable"
+            custom bool space:needsOutlet = 0
+            custom token space:owner = "housing"
+            custom float space:prepMinutes = 5
+            custom token space:removable = "never"
+            custom float3 space:size = (1.2, 0.6, 0.75)
+            float xformOp:rotateZ = 180
+            double3 xformOp:translate = (2.9, 3.85, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Model" (
+                prepend references = @C:/isaacsim/extsUser/ynoj.space_optimizer/projects/example_dorm/assets/desk.usd@
+            )
+            {
+            }
+        }
+
+        def Xform "chair"
+        {
+            custom bool space:againstWall = 0
+            custom token space:category = "chair"
+            custom float space:frontClearance = 0
+            custom float space:massKg = 7
+            custom token space:movable = "light"
+            custom bool space:needsOutlet = 0
+            custom token space:owner = "housing"
+            custom float space:prepMinutes = 0
+            custom token space:removable = "ask"
+            custom float3 space:size = (0.5, 0.5, 0.9)
+            float xformOp:rotateZ = 0
+            double3 xformOp:translate = (2.9, 3.25, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Model" (
+                prepend references = @C:/isaacsim/extsUser/ynoj.space_optimizer/projects/example_dorm/assets/chair.usd@
+            )
+            {
+            }
+        }
+
+        def Xform "dresser"
+        {
+            custom bool space:againstWall = 1
+            custom token space:category = "dresser"
+            custom float space:frontClearance = 0.5
+            custom float space:massKg = 40
+            custom token space:movable = "heavy"
+            custom bool space:needsOutlet = 0
+            custom token space:owner = "housing"
+            custom float space:prepMinutes = 10
+            custom token space:removable = "never"
+            custom float3 space:size = (0.9, 0.5, 0.8)
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (3.3, 1.6, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Model" (
+                prepend references = @C:/isaacsim/extsUser/ynoj.space_optimizer/projects/example_dorm/assets/dresser.usd@
+            )
+            {
+            }
+        }
+
+        def Xform "wardrobe"
+        {
+            custom bool space:againstWall = 1
+            custom token space:category = "wardrobe"
+            custom float space:frontClearance = 0.6
+            custom float space:massKg = 60
+            custom token space:movable = "heavy"
+            custom bool space:needsOutlet = 0
+            custom token space:owner = "housing"
+            custom float space:prepMinutes = 15
+            custom token space:removable = "never"
+            custom float3 space:size = (1, 0.6, 1.9)
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (3.25, 0.6, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Model" (
+                prepend references = @C:/isaacsim/extsUser/ynoj.space_optimizer/projects/example_dorm/assets/wardrobe.usd@
+            )
+            {
+            }
+        }
+    }
+}
+
+def Camera "PreviewCam"
+{
+    float2 clippingRange = (0.05, 1000)
+    float focalLength = 16
+    matrix4d xformOp:transform = ( (0.7694098843098922, 0.6387553756534955, 5.5511151231257815e-17, 0), (-0.4234725567844727, 0.5100919433994785, 0.7486502540768717, -0), (0.47820437427595697, -0.5760189053778573, 0.662965155246213, 0), (6.200000000000001, -3.2, 6.500000000000001, 1) )
+    uniform token[] xformOpOrder = ["xformOp:transform"]
+}
+
+def "PreviewLights"
+{
+    def DomeLight "Dome"
+    {
+        float inputs:intensity = 900
+    }
+
+    def DistantLight "Sun"
+    {
+        float inputs:intensity = 2500
+        float3 xformOp:rotateXYZ = (-40, 20, 0)
+        uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+    }
+}
+

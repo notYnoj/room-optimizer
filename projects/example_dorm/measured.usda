@@ -1,0 +1,25 @@
+#usda 1.0
+(
+    doc = """Measured fixture values for example_dorm (the scan, or you).
+
+    Only what was actually measured goes here, as `over`s on the fixture prims
+    build_stage creates. This file beats estimated.usda (Cosmos), which beats the
+    profile's typical values. It survives build_stage rebuilding /Space."""
+)
+
+over "Space"
+{
+    over "Fixtures"
+    {
+        over "door"
+        {
+            custom float space:width = 0.9
+        }
+
+        over "window"
+        {
+            custom float space:width = 1.4
+            custom float space:sillHeight = 1.05
+        }
+    }
+}
