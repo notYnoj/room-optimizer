@@ -10,6 +10,7 @@ import pytest
 
 from spaceopt.core.geometry import Rect
 from spaceopt.core.model import Fixture, Item, Layout, Pose, Space, Zone
+from spaceopt.core.profile import load_profile
 
 ROOM_JSON = Path(__file__).resolve().parents[1] / "projects" / "example_dorm" / "room.json"
 

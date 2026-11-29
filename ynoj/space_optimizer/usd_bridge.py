@@ -37,6 +37,7 @@ def build_stage(stage: Usd.Stage, space: modelM.Space, layout: modelM.Layout, ro
     #add the zones
     add_zones(stage, space)
     #add each item given a specific layout/poses
+    UsdGeom.Xform.Define(stage, "/Space/Items")
     for name, item in space.items.items():
         add_item(stage, name, item, layout, room_folder)
 
@@ -95,6 +96,9 @@ def add_fixtures(stage, space):
         width = frame.GetPrim().GetAttribute(schemaM.WIDTH).Get()
         sill_height = frame.GetPrim().GetAttribute(schemaM.SILL_HEIGHT).Get()
         top_height = frame.GetPrim().GetAttribute(schemaM.TOP_HEIGHT).Get()
+        
+        if None in (width, sill_height, top_height):
+            raise ValueError(f"fixture {name!r}: no {fixture.kind} sizes; is spaceopt/profiles/{space.profile.name}_fixtures.usda missing?")
 
         #find the wall closest to the fixture and turn the fixture to match that walls angle
         best_dist = None
@@ -157,13 +161,13 @@ def add_zones(stage, space):
 
 def add_item(stage, name, item, layout, room_folder):
     path : Path = Path(room_folder) / "assets" / f"{name}.usd"
-    UsdGeom.Xform.Define(stage, f"/Space/Items")
+
     frame = UsdGeom.Xform.Define(stage, f"/Space/Items/{name}")
     model = UsdGeom.Xform.Define(stage, f"/Space/Items/{name}/Model")
     if path.exists():
         model.GetPrim().GetReferences().AddReference(path.as_posix())
     else:
-        raise ValueError(f"no model for {item}")
+        raise ValueError(f"no model for {name}")
     pose = layout.poses[name]
     #pos is a rect  
     frame.AddTranslateOp().Set(Gf.Vec3d(pose.x, pose.y, 0))
@@ -183,12 +187,16 @@ def add_item(stage, name, item, layout, room_folder):
 
 def read_stage(stage: Usd.Stage) -> modelM.Layout:
     #get all the children
-    children = stage.GetPrimAtPath("/Space/Items").GetAllChildren()
+    items_prim = stage.GetPrimAtPath("/Space/Items")
+    if not items_prim:
+        raise ValueError("this stage has no /Space/Items; build a room first")
+    children = items_prim.GetAllChildren()
+
     poses = {}
     removed = set()
     for child in children:
         if not child.IsActive():
-            removed.insert(child)
+            removed.add(child.GetName())
         name = child.GetName()
         x,y,z = child.GetAttribute("xformOp:translate").Get()
         rot = child.GetAttribute("xformOp:rotateZ").Get()
